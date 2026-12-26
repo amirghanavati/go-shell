@@ -3,24 +3,28 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"os"
-	"strings"
 )
 
-var CommandNotFound = "command not found"
-
 func main() {
-	fmt.Print("$ ")
-
-	// read user's command
-	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
-
-	// if there is an error, return
-	if err != nil {
-		return
+	if err := runREPL(os.Stdin, os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 	}
+}
 
-	// print the command and the error message
-	fmt.Println(strings.TrimSpace(command) + ": " + CommandNotFound)
-
+func runREPL(input io.Reader, output io.Writer) error {
+	reader := bufio.NewReader(input)
+	for {
+		if _, err := fmt.Fprint(output, "$ "); err != nil {
+			return err
+		}
+		// Read one line and leave command handling for a later stage.
+		if _, err := reader.ReadString('\n'); err != nil {
+			if err == io.EOF {
+				return nil
+			}
+			return err
+		}
+	}
 }
