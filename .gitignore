@@ -1,0 +1,16 @@
+# Go build and test outputs
+/build/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+
+# Local editor files
+.idea/
+.vscode/
+.DS_Store
