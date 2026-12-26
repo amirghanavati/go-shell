@@ -1,3 +1,15 @@
+# Go Shell
+
+Building a Unix-like Shell from scratch using Go.
+
+This project is based on the Shell challenge from [CodeCrafters](https://app.codecrafters.io/).
+
+## Implemented features
+
+_Add implemented features here._
+
+## CodeCrafters instructions
+
 [![progress-banner](https://backend.codecrafters.io/progress/shell/263a6df1-1db5-4d21-bc02-0364cddf20cd)](https://app.codecrafters.io/users/amirghanavati?r=2qF)
 
 This is a starting point for Go solutions to the
