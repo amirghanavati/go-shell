@@ -1,13 +1,26 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
+	"strings"
 )
 
-// Ensures gofmt doesn't remove the "fmt" import in stage 1 (feel free to remove this!)
-var _ = fmt.Print
+var CommandNotFound = "command not found"
 
 func main() {
-	// TODO: Uncomment the code below to pass the first stage
 	fmt.Print("$ ")
+
+	// read user's command
+	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+
+	// if there is an error, return
+	if err != nil {
+		return
+	}
+
+	// print the command and the error message
+	fmt.Println(strings.TrimSpace(command) + ": " + CommandNotFound)
+
 }
